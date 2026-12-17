@@ -1,5 +1,6 @@
 name: CI/CD — pharma-ui
 
+
 # Triggers on push to develop / release branches only.
 # PRs → lint, test, security run but no Docker build.
 # PROD promotion → promote-prod-pharma-ui.yml (workflow_dispatch)
@@ -215,3 +216,4 @@ jobs:
           git diff --staged --quiet && echo "Already up to date" && exit 0
           git commit -m "ci(dev): update pharma-ui → ${IMAGE_TAG}"
           git push
+          
